@@ -338,9 +338,9 @@ function runAudit(rows, headers) {
         }
     });
     // 4) 합계 행 점검
-    const totalRowIndex = rows.findIndex((cells) => cells.slice(0, 2).some((cell) => {
+    const totalRowIndex = rows.findIndex((cells) => cells.some((cell, c) => {
         const label = cell.trim().toLowerCase();
-        return TOTAL_LABELS.some((t) => label === t || (t !== "계" && label.startsWith(t)));
+        return TOTAL_LABELS.some((t) => label === t || (c < 2 && t !== "계" && label.startsWith(t)));
     }));
     if (totalRowIndex !== -1) {
         const totalCells = rows[totalRowIndex];

@@ -919,17 +919,17 @@ function toRunResult(rep) {
             const feeB = p.b.fee;
             const feeDelta = feeA !== null && feeB !== null && feeA !== feeB ? feeA - feeB : null;
             const delay = p.dateShiftDays;
+            if (feeDelta !== null && feeA !== null && feeB !== null) {
+                feeMismatched += 1;
+                failures.push({
+                    row: p.a.row,
+                    reason: `키 ${p.a.key}: 수수료 ${aLabel} ${formatKrw(feeA)} ≠ ${bLabel} ${formatKrw(feeB)} (차이 ${formatKrw(feeDelta)}) — 어느 쪽의 수수료 기준인지 확인이 필요합니다.`,
+                    detail: "수수료 불일치",
+                });
+            }
             if (p.type === "MATCH") {
                 matched += 1;
                 matchedLines.push(`${p.a.key}|${aLabel}|${p.a.amount}`);
-                if (feeDelta !== null && feeA !== null && feeB !== null) {
-                    feeMismatched += 1;
-                    failures.push({
-                        row: p.a.row,
-                        reason: `키 ${p.a.key}: 수수료 ${aLabel} ${formatKrw(feeA)} ≠ ${bLabel} ${formatKrw(feeB)} (차이 ${formatKrw(feeDelta)}) — 어느 쪽의 수수료 기준인지 확인이 필요합니다.`,
-                        detail: "수수료 불일치",
-                    });
-                }
                 if (delay !== null)
                     delays.push(delay); // 일차 분포는 MATCH 행만 (P8 semantics)
                 csvRow([p.a.key, p.a.amount, p.b.amount, "일치", 0], feeDelta ?? "", delay ?? "");
@@ -941,7 +941,7 @@ function toRunResult(rep) {
                     row: p.a.row,
                     reason: `키 ${p.a.key}: ${aLabel} ${formatKrw(p.a.amount)} ≠ ${bLabel} ${formatKrw(p.b.amount)} (차이 ${formatKrw(signed)}) — 두 쪽 중 한 쪽이 잘못 입력됐거나 일부만 반영됐습니다.`,
                 });
-                csvRow([p.a.key, p.a.amount, p.b.amount, "값 불일치", signed], "", delay ?? "");
+                csvRow([p.a.key, p.a.amount, p.b.amount, "값 불일치", signed], feeDelta ?? "", delay ?? "");
             }
             continue;
         }

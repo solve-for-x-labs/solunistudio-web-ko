@@ -14,7 +14,7 @@
     <g stroke="#b04a75" stroke-width="10" fill="none"><path d="M600 544v95H325v88"/><path d="M600 639H875v88"/></g>
     <g font-size="32" font-weight="700">
       <rect x="140" y="725" width="370" height="150" rx="34" fill="#dcf7e8" stroke="#2d9462" stroke-width="6"/><text x="325" y="790">9건 통과</text><text x="325" y="835" font-size="25" font-weight="500">주문번호로 겹침 확인</text>
-      <rect x="690" y="725" width="370" height="150" rx="34" fill="#fff0d4" stroke="#ba7b16" stroke-width="6"/><text x="875" y="790">1건 따로 남김</text><text x="875" y="835" font-size="25" font-weight="500">상태값 99 (미지정)</text>
+      <rect x="690" y="725" width="370" height="150" rx="34" fill="#fff0d4" stroke="#ba7b16" stroke-width="6"/><text x="875" y="790">1건 따로 남김</text><text x="875" y="835" font-size="25" font-weight="500">상태값이 비어 있음</text>
     </g>
     <g stroke="#b04a75" stroke-width="10" fill="none"><path d="M325 875v155H875v-88"/></g>
     <g font-size="32" font-weight="700">
