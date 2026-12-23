@@ -392,3 +392,8 @@ main h1,main h2{font-weight:500}
 .doc .sf-next li>b{color:#fff}
 .rel a{border-color:#d4d4d8}
 .tr figure img{border:1px solid var(--line)}
+/* 쓰던 양식 보고서: 업종별 견본 고르기(k227695-12-24-2) */
+.tr .tr-ex{position:relative;margin-top:44px}.tr .tr-ex>p{margin:0 0 12px;font-weight:600;color:var(--ink)}.tr .tr-ex>input{position:absolute;opacity:0;width:1px;height:1px}
+.tr .tr-tabs{display:flex;flex-wrap:wrap;gap:10px}.tr .tr-tabs label{min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;color:var(--soft);cursor:pointer}
+.tr #ex-roof:checked~.tr-tabs [for=ex-roof],.tr #ex-pump:checked~.tr-tabs [for=ex-pump],.tr #ex-floor:checked~.tr-tabs [for=ex-floor]{border-color:var(--lav);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--lav)}.tr #ex-roof:focus-visible~.tr-tabs [for=ex-roof],.tr #ex-pump:focus-visible~.tr-tabs [for=ex-pump],.tr #ex-floor:focus-visible~.tr-tabs [for=ex-floor]{outline:2px solid var(--lav);outline-offset:3px}
+.tr .tr-ex figure{display:none;margin-top:18px}.tr #ex-roof:checked~.ex-roof,.tr #ex-pump:checked~.ex-pump,.tr #ex-floor:checked~.ex-floor{display:block}

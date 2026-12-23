@@ -1,5 +1,7 @@
 /* 쓰던 양식 보고서 신청 칸 (k227695-12-24-1). 브라우저에 아무것도 저장하지 않는다. 어디서 왔는지는 from.js가 보낼 때 한 번 읽는다. */
 (function(){
+/* 무료 양식 쪽에서 #pump 처럼 업종을 달고 오면 그 견본을 먼저 보인다. 쪽은 맨 위에서 시작한다. */
+var ex=document.getElementById('ex-'+location.hash.slice(1)); if(ex&&ex.name==='ex') ex.checked=true;
 var f=document.getElementById('trf'); if(!f) return;
 var D=JSON.parse(document.getElementById('trdata').textContent), T=D.f, msg=document.getElementById('trmsg'), go=document.getElementById('trgo');
 var t0=null, rid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('tr-'+Date.now()+'-'+Math.random().toString(36).slice(2));
