@@ -11,17 +11,17 @@
     </g>
     <g stroke="#2d9462" stroke-width="10" fill="none"><path d="M200 337v95H480v-95"/><path d="M600 337v95"/><path d="M1000 337v95H720v-95"/></g>
     <g font-size="34" font-weight="700">
-      <rect x="425" y="432" width="350" height="112" rx="28" fill="#d9f2e3" stroke="#2d9462" stroke-width="5"/><text x="600" y="502">공통 전표 계약 · 정규화</text>
+      <rect x="425" y="432" width="350" height="112" rx="28" fill="#d9f2e3" stroke="#2d9462" stroke-width="5"/><text x="600" y="502">같은 열로 맞춤</text>
     </g>
     <g stroke="#2d9462" stroke-width="10" fill="none"><path d="M600 544v95"/></g>
     <g font-size="34" font-weight="700">
-      <rect x="425" y="639" width="350" height="112" rx="28" fill="#d9f2e3" stroke="#2d9462" stroke-width="5"/><text x="600" y="709">계정 매핑 · 균형 검증</text>
+      <rect x="425" y="639" width="350" height="112" rx="28" fill="#d9f2e3" stroke="#2d9462" stroke-width="5"/><text x="600" y="709">차변·대변 전체 합 견주기</text>
     </g>
     <g stroke="#2d9462" stroke-width="10" fill="none"><path d="M600 751v95H325v88"/><path d="M600 846H875v88"/></g>
     <g font-size="32" font-weight="700">
-      <rect x="140" y="931" width="370" height="150" rx="34" fill="#dcf7e8" stroke="#2d9462" stroke-width="6"/><text x="325" y="996">정상 장부</text><text x="325" y="1041" font-size="25" font-weight="500">차변 = 대변 (균형)</text>
-      <rect x="690" y="931" width="370" height="150" rx="34" fill="#fff0d4" stroke="#ba7b16" stroke-width="6"/><text x="875" y="996">중복 전표 로그</text><text x="875" y="1041" font-size="25" font-weight="500">멱등 필터 · 재처리 대기</text>
+      <rect x="140" y="931" width="370" height="150" rx="34" fill="#dcf7e8" stroke="#2d9462" stroke-width="6"/><text x="325" y="996">통과한 전표</text><text x="325" y="1041" font-size="25" font-weight="500">차변 합 · 대변 합</text>
+      <rect x="690" y="931" width="370" height="150" rx="34" fill="#fff0d4" stroke="#ba7b16" stroke-width="6"/><text x="875" y="996">겹친 전표</text><text x="875" y="1041" font-size="25" font-weight="500">까닭과 함께 따로 남김</text>
     </g>
-    <text x="600" y="1130" font-size="28" fill="#3d6b54">3개 소스 전표를 검증 가능한 하나의 장부로</text>
+    <text x="600" y="1130" font-size="28" fill="#3d6b54">샘플 전표로 보는 규칙</text>
   </g>
 </svg>

@@ -340,7 +340,7 @@ function runAudit(rows, headers) {
     // 4) 합계 행 점검
     const totalRowIndex = rows.findIndex((cells) => cells.slice(0, 2).some((cell) => {
         const label = cell.trim().toLowerCase();
-        return TOTAL_LABELS.some((t) => label === t || label.startsWith(t));
+        return TOTAL_LABELS.some((t) => label === t || (t !== "계" && label.startsWith(t)));
     }));
     if (totalRowIndex !== -1) {
         const totalCells = rows[totalRowIndex];
@@ -406,7 +406,7 @@ function runAudit(rows, headers) {
         csvLines.push([String(issue.row ?? "-"), esc(issue.column ?? "-"), issue.check, esc(issue.detail)].join(","));
     }
     const headline = issueCount === 0
-        ? `${rowCount}행 × ${colCount}열 자동 감사 — 0건 (문제 없음)`
+        ? `${rowCount}행 × ${colCount}열 점검 — 문제 0건${emptySummary ? ` · 빈 셀 있음 (${emptySummary})` : ""}`
         : `${rowCount}행 × ${colCount}열 자동 감사 — ${issueCount}건 이슈 (중복·형식·합계·음수·빈값 점검 완료)`;
     return {
         status,
