@@ -886,7 +886,7 @@ function median(nums) {
 function noDateReason(rep) {
     const missing = [rep.pairs.some((p) => p.a && p.a.date) ? "" : rep.aLabel, rep.pairs.some((p) => p.b && p.b.date) ? "" : rep.bLabel].filter(Boolean);
     return missing.length > 0
-        ? `${missing.join(", ")}에서 날짜를 읽지 못해 보지 않음. 날짜 열 이름을 ‘날짜’로 바꿔 다시 올려 주세요`
+        ? `${missing.join(", ")}에서 읽은 날짜가 없어 보지 않음. 날짜 칸이 비어 있지 않은지, 날짜 열 이름이 ‘날짜’인지 봐 주세요`
         : "두 쪽 모두 날짜가 있는 일치 건이 없어 보지 못함";
 }
 function toRunResult(rep) {

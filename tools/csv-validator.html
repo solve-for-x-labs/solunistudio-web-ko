@@ -286,10 +286,13 @@ function hasLabel(cells, headers, isLabel) {
 }
 
 /** 더해서 뜻이 있는 열인가. 번호 · 코드 · 단가 · 비율 · 연도 · 날짜 · 연락처는 더하지 않는다. */
-function isSummable(name) {
-  const n = name.toLowerCase().replace(/[\s_.]/g, "").replace(/[(\[].*$/, "");
-  return !/(번호|순번|연번|코드|단가|평균|비율|율|률|%|연도|년도|년월|일자|날짜|일시|전화|연락처|휴대폰|핸드폰|바코드|계좌)$/.test(n) &&
-    !/^(no|id|index|#|code|seq|년|월|일|year|month|day|date|phone|tel|mobile|zip|unitprice|rate|avg|average|barcode|sku)$/.test(n);
+function isSummable(name, headers) {
+  const short = (value) => value.toLowerCase().replace(/[\s_.]/g, "").replace(/[(\[].*$/, "");
+  const n = short(name);
+  // '가격'은 수량이나 금액 열이 따로 있으면 단가로 본다. 그 열뿐이면 더한다.
+  if (/(가격|판매가|정가|원가|price|cost)$/.test(n) && headers.some((h) => h !== name && /(수량|금액|합계|총액|매출|수입|qty|quantity|amount|total)$/.test(short(h)))) return false;
+  return !/(번호|순번|연번|코드|단가|평균|평점|별점|비율|율|률|%|연도|년도|년월|일자|날짜|일시|전화|연락처|휴대폰|핸드폰|바코드|계좌)$/.test(n) &&
+    !/^(no|id|index|#|code|seq|년|월|일|year|month|day|date|phone|tel|mobile|zip|unitprice|rate|rating|score|avg|average|barcode|sku)$/.test(n);
 }
 
 const toNumber = (value) => Number(value.replace(/[\s,원%]/g, ""));
@@ -374,7 +377,7 @@ function runAudit(rows, headers) {
     const from = k === 0 ? 0 : totalRowIndexes[k - 1] + 1;
     headers.forEach((name, c) => {
       const totalValue = (rows[totalRowIndex][c] ?? "").trim();
-      if (!isNumeric(totalValue) || !isSummable(name)) return;
+      if (!isNumeric(totalValue) || !isSummable(name, headers)) return;
       const sumOf = (start, end) => {
         let sum = 0;
         for (let i = start; i < end; i += 1) {
