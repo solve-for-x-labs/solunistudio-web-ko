@@ -1,3 +1,28 @@
-User-agent: *
+User-Agent: *
 Allow: /
+Allow: /app-ads.txt
+Disallow: /admin
+Disallow: /api
+Disallow: /app
+Disallow: /dashboard
+Disallow: /factory
+
+User-Agent: GPTBot
+User-Agent: OAI-SearchBot
+User-Agent: ChatGPT-User
+User-Agent: ClaudeBot
+User-Agent: Claude-User
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+User-Agent: Google-Extended
+User-Agent: Applebot-Extended
+User-Agent: CCBot
+Allow: /
+Disallow: /admin
+Disallow: /api
+Disallow: /app
+Disallow: /dashboard
+Disallow: /factory
+
+Host: https://ko.solunistudio.com
 Sitemap: https://ko.solunistudio.com/sitemap.xml

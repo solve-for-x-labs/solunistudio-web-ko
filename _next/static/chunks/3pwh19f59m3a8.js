@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,14877,e=>{"use strict";var s=e.i(71645),t=e.i(75679);e.s(["CaseImpression",0,function({caseId:e,page:i}){return(0,s.useEffect)(()=>{(0,t.trackEvent)("case_impression",{case_id:e,page:i}),"detail"===i&&(0,t.trackProofCaseOpen)(e)},[e,i]),null}])}]);

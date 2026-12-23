@@ -1,0 +1,9 @@
+:HL["/_next/static/chunks/31hp_9v9nle2l.css","style"]
+:HL["/_next/static/chunks/1s0ggd_3_wvk6.css","style"]
+:HL["/_next/static/media/Anton_Regular_subset-s.p.0auiex-znlzad.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Inter_latin.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono_latin.p.0schr0lclylgv.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Roboto_latin.p.0a0h245ktd4x0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/SFXSans_Variable_subset-s.p.3ubjylu53-fns.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/chunks/0owof-h6_ac2p.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"labs","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"proofrun-on-our-own-page","siblings":["portfolio-samples"]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"Xk8ngtr3Wxv9ek5acEDTo"}
