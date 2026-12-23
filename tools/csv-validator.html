@@ -266,24 +266,33 @@ function isNumeric(value) {
     return /^-?\d+(\.\d+)?$/.test(cleaned);
 }
 
-/** '합계' · '총합계' · '합 계' · '합계(원)' · '12월 합계' · 'Grand Total' 처럼 더한 값을 적은 줄의 이름인가 */
-function isTotalLabel(value) {
-  const label = value.toLowerCase().replace(/[\s_:]/g, "").replace(/[(\[].*$/, "");
-  return /^(\d+월)?(총?합계|총계|총합|총?합계금액|총금액)$/.test(label) || /^(계|total|grandtotal|totalamount|sum)$/.test(label);
+const labelOf = (value) => value.toLowerCase().replace(/[\s_:]/g, "").replace(/[(\[].*$/, "");
+
+/** 소계 · 누계처럼 중간에 더한 값. 다시 더하면 두 번 세므로 데이터에서 뺀다. */
+function isSubtotalLabel(value) {
+  return /(소계|소합계|누계)$|^subtotals?$/.test(labelOf(value));
 }
 
-/** 칸 하나가 통째로 합계라는 말이면 합계 줄이다. 비고 칸의 '합계'는 그 줄의 첫 칸일 때만 그렇게 본다. */
-function isTotalRow(cells, headers) {
+/** '합계' · '총합계' · '합 계' · '매출 합계' · '합계(원)' · 'Grand Total' 처럼 더한 값을 적은 줄의 이름인가 */
+function isTotalLabel(value) {
+  return !isSubtotalLabel(value) && /(합계|총계|총합|합산|총액|합계액|합계금액|총금액)$|^(계|sum|(grand)?totals?|totalamount)$/.test(labelOf(value));
+}
+
+/** 칸 하나가 통째로 합계라는 말이면 합계 줄이다. 비고 칸의 말은 그 줄의 첫 칸일 때만 그렇게 본다. */
+function hasLabel(cells, headers, isLabel) {
   const filled = cells.map((cell, c) => ({ text: cell.trim(), c })).filter((x) => x.text !== "" && x.text !== "-");
   const words = filled.filter((x) => !isNumeric(x.text));
-  return filled.length > 1 && words.some((x) => isTotalLabel(x.text) && (words.length === 1 && x.c === filled[0].c || !/비고|메모|note|memo|remark/i.test(headers[x.c] ?? "")));
+  return filled.length > 1 && words.some((x) => isLabel(x.text) && (words.length === 1 && x.c === filled[0].c || !/비고|메모|note|memo|remark/i.test(headers[x.c] ?? "")));
 }
 
-/** 더하는 값이 아니라 줄 번호나 코드를 적는 열인가 */
-function isIndexColumn(name) {
-  const n = name.toLowerCase().replace(/[\s_.]/g, "");
-  return /(번호|순번|연번|코드)$/.test(n) || /^(no|id|index|#|code|seq)$/.test(n);
+/** 더해서 뜻이 있는 열인가. 번호 · 코드 · 단가 · 비율 · 연도 · 날짜 · 연락처는 더하지 않는다. */
+function isSummable(name) {
+  const n = name.toLowerCase().replace(/[\s_.]/g, "").replace(/[(\[].*$/, "");
+  return !/(번호|순번|연번|코드|단가|평균|비율|율|률|%|연도|년도|년월|일자|날짜|일시|전화|연락처|휴대폰|핸드폰|바코드|계좌)$/.test(n) &&
+    !/^(no|id|index|#|code|seq|년|월|일|year|month|day|date|phone|tel|mobile|zip|unitprice|rate|avg|average|barcode|sku)$/.test(n);
 }
+
+const toNumber = (value) => Number(value.replace(/[\s,원%]/g, ""));
 
 function isDateLike(value) {
     return /^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}(\s\d{1,2}:\d{1,2}(:\d{1,2})?)?$/.test(value.trim()) ||
@@ -356,31 +365,43 @@ function runAudit(rows, headers) {
             seen.set(key, i);
         }
     });
-    // 4) 합계 행 점검
-    const totalRowIndex = rows.findIndex((cells) => isTotalRow(cells, headers));
-    if (totalRowIndex !== -1) {
-        const totalCells = rows[totalRowIndex];
-        headers.forEach((name, c) => {
-            const totalValue = (totalCells[c] ?? "").trim();
-            if (!isNumeric(totalValue) || isIndexColumn(name))
-                return;
-            const claimed = Number(totalValue.replace(/[\s,원%]/g, ""));
-            const columnValues = rows
-                .slice(0, totalRowIndex)
-                .map((cells) => (cells[c] ?? "").trim())
-                .filter((v) => isNumeric(v))
-                .map((v) => Number(v.replace(/[\s,원%]/g, "")));
-            const sum = columnValues.reduce((a, b) => a + b, 0);
-            if (claimed !== sum) {
-                issues.push({
-                    row: totalRowIndex + 2,
-                    column: name,
-                    check: "합계 불일치",
-                    detail: `열 ‘${name}’ 합계 ${claimed.toLocaleString("ko-KR")} ≠ 데이터 합 ${sum.toLocaleString("ko-KR")} (차이 ${(claimed - sum).toLocaleString("ko-KR")}). 숫자가 아닌 값은 계산에서 제외됐습니다.`,
-                });
-            }
-        });
-    }
+  // 4) 합계 행 점검. 합계 줄마다 본다. 처음부터 더한 값이나, 앞 합계 다음부터 더한 값 가운데 하나와 같으면 맞다.
+  const totalRowIndexes = rows.map((cells, i) => (hasLabel(cells, headers, isTotalLabel) ? i : -1)).filter((i) => i !== -1);
+  const subtotalRows = rows.map((cells) => hasLabel(cells, headers, isSubtotalLabel));
+  const subtotalCount = subtotalRows.filter(Boolean).length;
+  const checkedCols = new Set();
+  totalRowIndexes.forEach((totalRowIndex, k) => {
+    const from = k === 0 ? 0 : totalRowIndexes[k - 1] + 1;
+    headers.forEach((name, c) => {
+      const totalValue = (rows[totalRowIndex][c] ?? "").trim();
+      if (!isNumeric(totalValue) || !isSummable(name)) return;
+      const sumOf = (start, end) => {
+        let sum = 0;
+        for (let i = start; i < end; i += 1) {
+          const v = (rows[i][c] ?? "").trim();
+          if (!totalRowIndexes.includes(i) && !subtotalRows[i] && isNumeric(v)) sum += toNumber(v);
+        }
+        return Math.round(sum * 1e6) / 1e6;
+      };
+      const claimed = toNumber(totalValue);
+      // 합계가 맨 위에 있으면 아래를 더한다
+      const sum = totalRowIndex === 0 ? sumOf(1, rows.length) : sumOf(0, totalRowIndex);
+      checkedCols.add(name);
+      if (Math.abs(claimed - sum) < 1e-6 || (k > 0 && from < totalRowIndex && Math.abs(claimed - sumOf(from, totalRowIndex)) < 1e-6)) return;
+      issues.push({
+        row: totalRowIndex + 2,
+        column: name,
+        check: "합계 불일치",
+        detail: `열 ‘${name}’ 합계 ${claimed.toLocaleString("ko-KR")} ≠ 데이터 합 ${sum.toLocaleString("ko-KR")} (차이 ${(Math.round((claimed - sum) * 1e6) / 1e6).toLocaleString("ko-KR")}). 숫자가 아닌 값은 계산에서 제외됐습니다.`,
+      });
+    });
+  });
+  const totalSummary = totalRowIndexes.length === 0
+    ? "없음(합계 점검 생략)"
+    : checkedCols.size === 0
+      ? `${totalRowIndexes.map((i) => i + 2).join(", ")}행 (더해 볼 열이 없어 점검하지 않음)`
+      : `${totalRowIndexes.map((i) => i + 2).join(", ")}행에서 ${[...checkedCols].join(", ")} 열을 점검${subtotalCount > 0 ? ` (소계 ${subtotalCount}줄은 빼고 더함, 소계는 점검하지 않음)` : ""}`;
+
     // 5) 금액 열 음수
     for (const col of moneyCols) {
         const count = negativeByCol[col.index];
@@ -409,7 +430,7 @@ function runAudit(rows, headers) {
         { label: "크기", value: `${rowCount}행 × ${colCount}열` },
         { label: "검출된 이슈", value: `${issueCount}건` },
         { label: "빈 셀", value: emptySummary || "없음" },
-        { label: "합계 행", value: totalRowIndex === -1 ? "없음(합계 점검 생략)" : `${totalRowIndex + 2}행에서 점검` },
+        { label: "합계 행", value: totalSummary },
         { label: "금액 열", value: moneyCols.map((c) => c.name).join(", ") || "인식되지 않음" },
     ];
     const failures = issues.map((issue) => ({

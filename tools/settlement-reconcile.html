@@ -739,7 +739,7 @@ exports.AMOUNT_ALIASES = ["amount", "금액", "value", "값", "정산금액", "�
 exports.FEE_ALIASES = ["fee", "수수료", "수수료액", "fee_amount"];
 exports.DATE_ALIASES = ["date", "날짜", "일시", "정산일", "발주일", "주문일", "결제일", "거래일", "입금일", "정산일자", "발주일자", "주문일자", "결제일자", "거래일자", "입금일자", "주문일시", "결제일시", "지급일", "지급일자"];
 // src/lib/find-column.ts 와 같은 규칙: 띄어쓰기 무시, 넓은 이름은 마지막에
-const BROAD = new Set(["번호", "no", "id", "key"]);
+const BROAD = new Set(["번호", "no", "id", "key", "상품코드"]);
 function findColumn(headers, aliases) {
     const names = headers.map((h) => h.replace(/\s/g, ""));
     const hit = (i) => aliases.includes(headers[i]) || aliases.includes(names[i]);
@@ -882,6 +882,13 @@ function median(nums) {
     const sorted = [...nums].sort((a, b) => a - b);
     return sorted.length % 2 === 1 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2;
 }
+/** 날짜를 견주지 못한 까닭. 한쪽에서 날짜를 하나도 못 읽었으면 그렇게 말한다. */
+function noDateReason(rep) {
+    const missing = [rep.pairs.some((p) => p.a && p.a.date) ? "" : rep.aLabel, rep.pairs.some((p) => p.b && p.b.date) ? "" : rep.bLabel].filter(Boolean);
+    return missing.length > 0
+        ? `${missing.join(", ")}에서 날짜를 읽지 못해 보지 않음. 날짜 열 이름을 ‘날짜’로 바꿔 다시 올려 주세요`
+        : "두 쪽 모두 날짜가 있는 일치 건이 없어 보지 못함";
+}
 function toRunResult(rep) {
     const { aLabel, bLabel } = rep;
     const status = rep.status === "PASS" ? "SUCCEEDED" : rep.status === "WARN" ? "PARTIAL_FAILURE" : "FAILED";
@@ -1003,7 +1010,7 @@ function toRunResult(rep) {
         summaryRows.push({ label: "수수료 불일치", value: `${feeMismatched}건` });
     summaryRows.push({
         label: "날짜 차이",
-        value: delays.length > 0 ? `${Math.min(...delays)}~${Math.max(...delays)}일 (중간 ${median(delays)})` : rep.hasDate ? "두 쪽 모두 날짜가 있는 일치 건이 없어 보지 못함" : "날짜 열을 찾지 못해 보지 않음",
+        value: delays.length > 0 ? `${Math.min(...delays)}~${Math.max(...delays)}일 (중간 ${median(delays)})` : rep.hasDate ? noDateReason(rep) : "날짜 열을 찾지 못해 보지 않음",
     });
     return {
         status,
@@ -1485,7 +1492,7 @@ var SAMPLE_B = [
         "공통 키 <b>" + esc(A.headers[built.ca.key]) + "</b> ↔ <b>" + esc(B.headers[built.cb.key]) + "</b> · " +
         "금액 <b>" + esc(A.headers[built.ca.amount]) + "</b>(" + esc(roleOf(A.headers[built.ca.amount])) + ") ↔ " +
         "<b>" + esc(B.headers[built.cb.amount]) + "</b>(" + esc(roleOf(B.headers[built.cb.amount])) + ")" +
-        (built.dates[0].length && built.dates[1].length ? " · 날짜 <b>" + esc(built.dates[0].join(", ")) + "</b> ↔ <b>" + esc(built.dates[1].join(", ")) + "</b>" : "");
+        (built.dates[0].length || built.dates[1].length ? " · 날짜 <b>" + esc(built.dates[0].join(", ") || "읽지 못함") + "</b> ↔ <b>" + esc(built.dates[1].join(", ") || "읽지 못함") + "</b>" : "");
       $("out").insertBefore(uc, $("out").firstChild);
     } catch (err) {
       showError($("out"), err);
