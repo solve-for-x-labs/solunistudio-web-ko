@@ -737,13 +737,14 @@ exports.SOURCE_ALIASES = ["source", "소스", "src", "side", "파일", "출처"]
 exports.KEY_ALIASES = ["key", "id", "common_key", "공통키", "주문번호", "건번호", "상품코드", "no", "레코드번호"];
 exports.AMOUNT_ALIASES = ["amount", "금액", "value", "값", "정산금액", "주문금액", "total", "총액", "순액", "순이익", "순매출", "차액"];
 exports.FEE_ALIASES = ["fee", "수수료", "수수료액", "fee_amount"];
-exports.DATE_ALIASES = ["date", "날짜", "일시", "정산일", "발주일"];
+exports.DATE_ALIASES = ["date", "날짜", "일시", "정산일", "발주일", "주문일", "결제일", "거래일", "입금일", "정산일자", "발주일자", "주문일자", "결제일자", "거래일자", "입금일자", "주문일시", "결제일시"];
+// src/lib/find-column.ts 와 같은 규칙: 띄어쓰기 무시, 넓은 이름은 마지막에
+const BROAD = new Set(["번호", "no", "id", "key"]);
 function findColumn(headers, aliases) {
-    for (let i = 0; i < headers.length; i += 1) {
-        if (aliases.includes(headers[i]) || aliases.includes(headers[i].replace(/\s/g, "")))
-            return i;
-    }
-    return -1;
+    const names = headers.map((h) => h.replace(/\s/g, ""));
+    const hit = (i) => aliases.includes(headers[i]) || aliases.includes(names[i]);
+    const exact = headers.findIndex((_, i) => hit(i) && !BROAD.has(names[i]));
+    return exact !== -1 ? exact : headers.findIndex((_, i) => hit(i));
 }
 const EMPTY_COUNTS = {
     MATCH: 0,
@@ -897,6 +898,9 @@ function toRunResult(rep) {
     const matchedLines = [];
     const delays = [];
     const csvLines = [`공통키,${aLabel}_금액,${bLabel}_금액,판정,차이${rep.hasFee ? ",수수료차이" : ""}${rep.hasDate ? ",일차" : ""}`];
+    // 수수료·날짜 칸은 머리글에 있을 때만 넣는다
+    const csvRow = (cells, fee = "", day = "") =>
+      csvLines.push([...cells, ...(rep.hasFee ? [fee] : []), ...(rep.hasDate ? [day] : [])].join(","));
     for (const p of rep.pairs) {
         if (p.type === "DUPLICATE") {
             duplicates += 1;
@@ -907,6 +911,7 @@ function toRunResult(rep) {
                 reason: `${side}에서 ${row.key} 키의 행이 반복 등장 — 같은 쪽의 중복 행은 중복정산 신호로 표시합니다. 총액에는 이미 모두 합산되어 있습니다.`,
                 detail: "중복(같은 쪽)",
             });
+            csvRow([row.key ?? "", p.a ? row.amount : "", p.a ? "" : row.amount, `중복(${side})`, p.a ? row.amount : -row.amount]);
             continue;
         }
         if (p.a && p.b) {
@@ -927,7 +932,7 @@ function toRunResult(rep) {
                 }
                 if (delay !== null)
                     delays.push(delay); // 일차 분포는 MATCH 행만 (P8 semantics)
-                csvLines.push([p.a.key, String(p.a.amount), String(p.b.amount), "일치", "0", rep.hasFee ? String(feeDelta ?? "") : "", rep.hasDate ? String(delay ?? "") : ""].join(","));
+                csvRow([p.a.key, p.a.amount, p.b.amount, "일치", 0], feeDelta ?? "", delay ?? "");
             }
             else {
                 mismatched += 1;
@@ -936,7 +941,7 @@ function toRunResult(rep) {
                     row: p.a.row,
                     reason: `키 ${p.a.key}: ${aLabel} ${formatKrw(p.a.amount)} ≠ ${bLabel} ${formatKrw(p.b.amount)} (차이 ${formatKrw(signed)}) — 두 쪽 중 한 쪽이 잘못 입력됐거나 일부만 반영됐습니다.`,
                 });
-                csvLines.push([p.a.key, String(p.a.amount), String(p.b.amount), "값 불일치", String(signed), rep.hasFee ? "" : "", rep.hasDate ? String(delay ?? "") : ""].join(","));
+                csvRow([p.a.key, p.a.amount, p.b.amount, "값 불일치", signed], "", delay ?? "");
             }
             continue;
         }
@@ -947,7 +952,7 @@ function toRunResult(rep) {
                 reason: `키 ${p.a.key}는 ${aLabel}(${formatKrw(p.a.amount)})에만 있고 ${bLabel}에 없습니다 — ${bLabel} 쪽이 누락됐거나 ${aLabel} 쪽이 근거 없는 행입니다.`,
                 detail: "한쪽만 존재",
             });
-            csvLines.push([p.a.key, String(p.a.amount), "", `${aLabel}에만 있음`, String(p.a.amount), rep.hasFee ? "" : "", rep.hasDate ? "" : ""].join(","));
+            csvRow([p.a.key, p.a.amount, "", `${aLabel}에만 있음`, p.a.amount]);
         }
         else if (p.b) {
             onlyB += 1;
@@ -956,7 +961,7 @@ function toRunResult(rep) {
                 reason: `키 ${p.b.key}는 ${bLabel}(${formatKrw(p.b.amount)})에만 있고 ${aLabel}에 없습니다 — ${aLabel} 쪽이 누락됐거나 ${bLabel} 쪽이 근거 없는 행입니다.`,
                 detail: "한쪽만 존재",
             });
-            csvLines.push([p.b.key, "", String(p.b.amount), `${bLabel}에만 있음`, String(p.b.amount), rep.hasFee ? "" : "", rep.hasDate ? "" : ""].join(","));
+            csvRow([p.b.key, "", p.b.amount, `${bLabel}에만 있음`, -p.b.amount]);
         }
     }
     const checksum = matched > 0 ? stableChecksumLines(matchedLines) : "-";
@@ -996,9 +1001,10 @@ function toRunResult(rep) {
     ];
     if (rep.hasFee)
         summaryRows.push({ label: "수수료 불일치", value: `${feeMismatched}건` });
-    if (rep.hasDate && delays.length > 0) {
-        summaryRows.push({ label: "일차 분포", value: `${Math.min(...delays)}~${Math.max(...delays)}일 (중간 ${median(delays)})` });
-    }
+    summaryRows.push({
+        label: "날짜 차이",
+        value: delays.length > 0 ? `${Math.min(...delays)}~${Math.max(...delays)}일 (중간 ${median(delays)})` : rep.hasDate ? "두 쪽 모두 날짜가 있는 일치 건이 없어 보지 못함" : "날짜 열을 찾지 못해 보지 않음",
+    });
     return {
         status,
         headline: parts.join(" — "),
