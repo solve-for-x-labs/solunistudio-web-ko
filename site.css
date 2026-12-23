@@ -447,5 +447,4 @@ html:has(.lc-foot){scroll-padding-bottom:110px}
 .tr #apply{scroll-margin-top:90px}.tr #trh:focus{outline:none}
 .tr dl{margin:0;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);display:grid;gap:10px;font-size:15px}
 .tr dl div{display:grid;grid-template-columns:120px 1fr;gap:12px}.tr dt{color:var(--mute)}.tr dd{margin:0;color:var(--soft)}
-.tr .tr-seller{margin-top:48px;font-size:14px;line-height:1.7;color:var(--mute)}
 @media (max-width:760px){.tr .sf-next ol{grid-template-columns:1fr}.tr dl div{grid-template-columns:1fr;gap:2px}}

@@ -3,9 +3,7 @@
 var f=document.getElementById('trf'); if(!f) return;
 var D=JSON.parse(document.getElementById('trdata').textContent), T=D.f, msg=document.getElementById('trmsg'), go=document.getElementById('trgo');
 var t0=null, rid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('tr-'+Date.now()+'-'+Math.random().toString(36).slice(2));
-/* 방문은 횟수만 센다. 우리가 확인하러 여는 것(?own=1)과 맥 미리보기는 세지 않는다. */
-if(!new URLSearchParams(location.search).has('own')&&!/^(127\.|localhost$)/.test(location.hostname))
-  fetch(D.visit,{method:'POST',credentials:'omit',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({trial:D.slug})}).catch(function(){});
+/* 방문은 세지 않는다. 세는 요청의 접속 기록에 IP가 남지 않는 것을 본 뒤에만 켠다(재무 12-24, k227695-12-24-1). */
 f.addEventListener('focusin',function(){if(t0===null)t0=performance.now()});
 function v(n){return (f.elements[n].value||'').trim()}
 function fail(t,el){msg.textContent=t; if(el) el.focus()}
