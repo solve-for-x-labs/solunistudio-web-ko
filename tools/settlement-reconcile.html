@@ -737,7 +737,7 @@ exports.SOURCE_ALIASES = ["source", "소스", "src", "side", "파일", "출처"]
 exports.KEY_ALIASES = ["key", "id", "common_key", "공통키", "주문번호", "건번호", "상품코드", "no", "레코드번호"];
 exports.AMOUNT_ALIASES = ["amount", "금액", "value", "값", "정산금액", "주문금액", "total", "총액", "순액", "순이익", "순매출", "차액"];
 exports.FEE_ALIASES = ["fee", "수수료", "수수료액", "fee_amount"];
-exports.DATE_ALIASES = ["date", "날짜", "일시", "정산일", "발주일", "주문일", "결제일", "거래일", "입금일", "정산일자", "발주일자", "주문일자", "결제일자", "거래일자", "입금일자", "주문일시", "결제일시"];
+exports.DATE_ALIASES = ["date", "날짜", "일시", "정산일", "발주일", "주문일", "결제일", "거래일", "입금일", "정산일자", "발주일자", "주문일자", "결제일자", "거래일자", "입금일자", "주문일시", "결제일시", "지급일", "지급일자"];
 // src/lib/find-column.ts 와 같은 규칙: 띄어쓰기 무시, 넓은 이름은 마지막에
 const BROAD = new Set(["번호", "no", "id", "key"]);
 function findColumn(headers, aliases) {
@@ -1241,10 +1241,17 @@ var SAMPLE_B = [
     for (var i = 0; i < headers.length; i += 1) {
       var h = headers[i];
       for (var j = 0; j < aliases.length; j += 1) {
-        if (h === aliases[j] || h.indexOf(aliases[j]) !== -1) { out.push(i); break; }
+        if (h === aliases[j] || h.replace(/\s/g, "").indexOf(aliases[j]) !== -1) { out.push(i); break; }
       }
     }
     return out;
+  }
+
+  // 정산서에 주문일과 정산일이 함께 있으면 돈이 들어온 날(정산·입금·지급)을 먼저 본다.
+  function dateCols(headers) {
+    var c = candidates(headers, DATE_ALIASES);
+    function settled(i) { return /(정산|입금|지급)일/.test(headers[i].replace(/\s/g, "")); }
+    return c.filter(settled).concat(c.filter(function (i) { return !settled(i); }));
   }
 
   function findCol(headers, aliases) {
@@ -1276,7 +1283,7 @@ var SAMPLE_B = [
       key: ch.key !== null ? ch.key : (keyC.length === 1 ? keyC[0] : -1),
       amount: ch.amount !== null ? ch.amount : (amtC.length === 1 ? amtC[0] : -1),
       fee: findCol(parsed.headers, FEE_ALIASES),
-      date: findCol(parsed.headers, DATE_ALIASES),
+      dates: dateCols(parsed.headers),
     };
   }
 
@@ -1311,7 +1318,7 @@ var SAMPLE_B = [
     }
 
     var hasFee = ca.fee !== -1 || cb.fee !== -1;
-    var hasDate = ca.date !== -1 || cb.date !== -1;
+    var hasDate = ca.dates.length > 0 || cb.dates.length > 0;
     var headers = ["소스", "공통키", "금액"];
     if (hasFee) headers.push("수수료");
     if (hasDate) headers.push("날짜");
@@ -1319,19 +1326,25 @@ var SAMPLE_B = [
     var rows = [], rowMap = {}, labelA = label(A), labelB = label(B);
     if (labelA === labelB) { labelA += "(1)"; labelB += "(2)"; }
 
-    [[A, ca, labelA], [B, cb, labelB]].forEach(function (pair) {
+    var used = [];
+    [[A, ca, labelA], [B, cb, labelB]].forEach(function (pair, side) {
+      used[side] = [];
       var parsed = pair[0], col = pair[1], name = pair[2];
       parsed.rows.forEach(function (cells, i) {
         var out = [name, (cells[col.key] || "").trim(), (cells[col.amount] || "").trim()];
         if (hasFee) out.push(col.fee === -1 ? "" : (cells[col.fee] || "").trim());
-        if (hasDate) out.push(col.date === -1 ? "" : (cells[col.date] || "").trim());
+        if (hasDate) {
+          var dc = col.dates.filter(function (c) { return (cells[c] || "").trim() !== ""; })[0];
+          out.push(dc === undefined ? "" : cells[dc].trim());
+          if (dc !== undefined && used[side].indexOf(parsed.headers[dc]) === -1) used[side].push(parsed.headers[dc]);
+        }
         rows.push(out);
         // 합성 표의 행 번호(헤더 1행 + 1-based) → 원본 파일의 위치
         rowMap[rows.length + 1] = name + " " + (i + 2) + "행";
       });
     });
 
-    return { headers: headers, rows: rows, rowMap: rowMap, labelA: labelA, labelB: labelB, ca: ca, cb: cb };
+    return { headers: headers, rows: rows, rowMap: rowMap, labelA: labelA, labelB: labelB, ca: ca, cb: cb, dates: used };
   }
 
   function relabel(result, rowMap) {
@@ -1471,7 +1484,8 @@ var SAMPLE_B = [
       uc.innerHTML = "이번 대조에 사용한 열 — " +
         "공통 키 <b>" + esc(A.headers[built.ca.key]) + "</b> ↔ <b>" + esc(B.headers[built.cb.key]) + "</b> · " +
         "금액 <b>" + esc(A.headers[built.ca.amount]) + "</b>(" + esc(roleOf(A.headers[built.ca.amount])) + ") ↔ " +
-        "<b>" + esc(B.headers[built.cb.amount]) + "</b>(" + esc(roleOf(B.headers[built.cb.amount])) + ")";
+        "<b>" + esc(B.headers[built.cb.amount]) + "</b>(" + esc(roleOf(B.headers[built.cb.amount])) + ")" +
+        (built.dates[0].length && built.dates[1].length ? " · 날짜 <b>" + esc(built.dates[0].join(", ")) + "</b> ↔ <b>" + esc(built.dates[1].join(", ")) + "</b>" : "");
       $("out").insertBefore(uc, $("out").firstChild);
     } catch (err) {
       showError($("out"), err);

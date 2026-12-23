@@ -258,7 +258,6 @@ function parseCsv(rawText, encoding = "utf-8") {
 // “UI 또는 규칙 CSV” 설계를 버린 이유는 아래 사례의 제한사항에서 정직하게 고지합니다.
 exports.csvValidatorAdapter = void 0;
 const BOM = "\uFEFF";
-const TOTAL_LABELS = ["합계", "총계", "total", "grand_total", "grandtotal", "계"];
 const MONEY_HINTS = ["금액", "price", "amount", "가격", "원", "total", "합계", "cost", "fee", "단가"];
 function isNumeric(value) {
     const cleaned = value.replace(/[\s,원%]/g, "");
@@ -266,6 +265,26 @@ function isNumeric(value) {
         return false;
     return /^-?\d+(\.\d+)?$/.test(cleaned);
 }
+
+/** '합계' · '총합계' · '합 계' · '합계(원)' · '12월 합계' · 'Grand Total' 처럼 더한 값을 적은 줄의 이름인가 */
+function isTotalLabel(value) {
+  const label = value.toLowerCase().replace(/[\s_:]/g, "").replace(/[(\[].*$/, "");
+  return /^(\d+월)?(총?합계|총계|총합|총?합계금액|총금액)$/.test(label) || /^(계|total|grandtotal|totalamount|sum)$/.test(label);
+}
+
+/** 칸 하나가 통째로 합계라는 말이면 합계 줄이다. 비고 칸의 '합계'는 그 줄의 첫 칸일 때만 그렇게 본다. */
+function isTotalRow(cells, headers) {
+  const filled = cells.map((cell, c) => ({ text: cell.trim(), c })).filter((x) => x.text !== "" && x.text !== "-");
+  const words = filled.filter((x) => !isNumeric(x.text));
+  return filled.length > 1 && words.some((x) => isTotalLabel(x.text) && (words.length === 1 && x.c === filled[0].c || !/비고|메모|note|memo|remark/i.test(headers[x.c] ?? "")));
+}
+
+/** 더하는 값이 아니라 줄 번호나 코드를 적는 열인가 */
+function isIndexColumn(name) {
+  const n = name.toLowerCase().replace(/[\s_.]/g, "");
+  return /(번호|순번|연번|코드)$/.test(n) || /^(no|id|index|#|code|seq)$/.test(n);
+}
+
 function isDateLike(value) {
     return /^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}(\s\d{1,2}:\d{1,2}(:\d{1,2})?)?$/.test(value.trim()) ||
         /^\d{8}$/.test(value.trim());
@@ -338,15 +357,12 @@ function runAudit(rows, headers) {
         }
     });
     // 4) 합계 행 점검
-    const totalRowIndex = rows.findIndex((cells) => cells.some((cell, c) => {
-        const label = cell.trim().toLowerCase();
-        return TOTAL_LABELS.some((t) => label === t || (c < 2 && t !== "계" && label.startsWith(t)));
-    }));
+    const totalRowIndex = rows.findIndex((cells) => isTotalRow(cells, headers));
     if (totalRowIndex !== -1) {
         const totalCells = rows[totalRowIndex];
         headers.forEach((name, c) => {
             const totalValue = (totalCells[c] ?? "").trim();
-            if (!isNumeric(totalValue))
+            if (!isNumeric(totalValue) || isIndexColumn(name))
                 return;
             const claimed = Number(totalValue.replace(/[\s,원%]/g, ""));
             const columnValues = rows
