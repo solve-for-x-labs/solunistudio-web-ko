@@ -740,7 +740,7 @@ exports.FEE_ALIASES = ["fee", "수수료", "수수료액", "fee_amount"];
 exports.DATE_ALIASES = ["date", "날짜", "일시", "정산일", "발주일"];
 function findColumn(headers, aliases) {
     for (let i = 0; i < headers.length; i += 1) {
-        if (aliases.includes(headers[i]))
+        if (aliases.includes(headers[i]) || aliases.includes(headers[i].replace(/\s/g, "")))
             return i;
     }
     return -1;

@@ -384,11 +384,11 @@ function runAudit(rows, headers) {
         }
     }
     const issueCount = issues.length;
-    const status = issueCount === 0 ? "SUCCEEDED" : "PARTIAL_FAILURE";
     const emptySummary = headers
         .map((name, c) => (emptyByCol[c] > 0 ? `${name} ${emptyByCol[c]}개` : null))
         .filter(Boolean)
         .join(" · ");
+    const status = issueCount === 0 && !emptySummary ? "SUCCEEDED" : "PARTIAL_FAILURE";
     const summaryRows = [
         { label: "크기", value: `${rowCount}행 × ${colCount}열` },
         { label: "검출된 이슈", value: `${issueCount}건` },
@@ -406,7 +406,7 @@ function runAudit(rows, headers) {
         csvLines.push([String(issue.row ?? "-"), esc(issue.column ?? "-"), issue.check, esc(issue.detail)].join(","));
     }
     const headline = issueCount === 0
-        ? `${rowCount}행 × ${colCount}열 점검 — 문제 0건${emptySummary ? ` · 빈 셀 있음 (${emptySummary})` : ""}`
+        ? `${rowCount}행 × ${colCount}열 점검 — ${emptySummary ? `빈 셀 있음 (${emptySummary}) · 다른 문제 0건` : "문제 0건"}`
         : `${rowCount}행 × ${colCount}열 자동 감사 — ${issueCount}건 이슈 (중복·형식·합계·음수·빈값 점검 완료)`;
     return {
         status,
