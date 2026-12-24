@@ -21,7 +21,7 @@ CSV 중복 행·형식 혼합·합계 불일치·음수를 찾는 무료 도구
 
 ### /fee-calculator
 
-크몽·위시켓 수수료와 실정산을 계산하는 무료 계산기
+크몽·위시켓·프리모아 수수료와 받는 돈을 계산하는 무료 계산기
 - 주소: https://ko.solunistudio.com/fee-calculator
 
 ## 가격
@@ -1781,7 +1781,7 @@ Intune 관리 센터의 장치 > 모든 디바이스(Devices > All devices)에�
 - 주소: https://ko.solunistudio.com/cases/settlement-reconcile
 
 ## 기술 자산
-- 수수료·견적 계산기 (https://ko.solunistudio.com/fee-calculator): 크몽 판매자나 위시켓 개인 파트너의 금액을 넣으면 수수료와 받는 돈을 어림해 드립니다. 결과는 링크로 나눌 수 있습니다.
+- 수수료·견적 계산기 (https://ko.solunistudio.com/fee-calculator): 크몽, 위시켓, 프리모아에서 수수료를 빼고 받는 돈을 계산합니다. 받고 싶은 돈으로 적을 금액을 거꾸로 셀 수도 있습니다.
 - 정산 대사 (https://ko.solunistudio.com/demos/settlement-reconcile): 플랫폼 정산서와 내 주문 기록을 건별로 견줘 금액이 다른 건, 한쪽에만 있는 건, 두 번 나온 건을 찾아 드립니다.
 - BI Report Kit (https://ko.solunistudio.com/demos/bi-report): 거래 CSV를 올리면 날짜별·주별 합계를 내고, 읽지 못한 줄은 따로 보여 드립니다.
 - Cafe24 Sync Kit (https://ko.solunistudio.com/demos/cafe24-sync): 쇼핑몰 주문 CSV에서 겹친 주문번호, 빈 상태값, 읽지 못한 금액을 찾아 드립니다.

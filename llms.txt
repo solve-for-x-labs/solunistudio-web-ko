@@ -10,7 +10,7 @@
 ## 무료 도구 (설치 없이 브라우저에서 실행, 업로드 파일은 서버로 전송되지 않음)
 - [/tools/settlement-reconcile](https://ko.solunistudio.com/tools/settlement-reconcile): 정산서와 주문 기록을 건별 대조해 금액 불일치·미정산·중복을 찾는 무료 도구
 - [/tools/csv-validator](https://ko.solunistudio.com/tools/csv-validator): CSV 중복 행·형식 혼합·합계 불일치·음수를 찾는 무료 도구
-- [/fee-calculator](https://ko.solunistudio.com/fee-calculator): 크몽·위시켓 수수료와 실정산을 계산하는 무료 계산기
+- [/fee-calculator](https://ko.solunistudio.com/fee-calculator): 크몽·위시켓·프리모아 수수료와 받는 돈을 계산하는 무료 계산기
 
 ## 가격 (제작 항목 여섯, 모두 보안 점검 포함)
 - 웹 개발: 1,000,000원부터 — 고객이 보는 서비스·브랜드 웹, 또는 업무용 관리 웹 하나. 포함: 화면 설계·시안 1안, 로그인·권한(관리자/사용자), 목록·등록·수정·검색, 반응형, 배포 1회 · 사용 설명 한 장
@@ -66,7 +66,7 @@
 - [회사 노트북을 잃어버렸을 때 Microsoft 365 관리자가 확인할 것과 남길 기록](https://ko.solunistudio.com/guides/lost-laptop-microsoft-365): 분실 신고를 받으면 누가 언제 어디서 잃었는지 적고, 그 노트북의 관리 등록, 암호화, 복구 키, 마지막 연결 시각을 확인합니다. 그다음 로그인을 끊고 비밀번호를 바꾼 뒤 원격 초기화를 결정합니다. 초기화는 되돌릴 수 없으니 누가 결정했는지 함께 남깁니다.
 
 ## 기술 자산 카탈로그
-- [수수료·견적 계산기](https://ko.solunistudio.com/fee-calculator): 크몽 판매자나 위시켓 개인 파트너의 금액을 넣으면 수수료와 받는 돈을 어림해 드립니다. 결과는 링크로 나눌 수 있습니다.
+- [수수료·견적 계산기](https://ko.solunistudio.com/fee-calculator): 크몽, 위시켓, 프리모아에서 수수료를 빼고 받는 돈을 계산합니다. 받고 싶은 돈으로 적을 금액을 거꾸로 셀 수도 있습니다.
 - [정산 대사](https://ko.solunistudio.com/demos/settlement-reconcile): 플랫폼 정산서와 내 주문 기록을 건별로 견줘 금액이 다른 건, 한쪽에만 있는 건, 두 번 나온 건을 찾아 드립니다.
 - [BI Report Kit](https://ko.solunistudio.com/demos/bi-report): 거래 CSV를 올리면 날짜별·주별 합계를 내고, 읽지 못한 줄은 따로 보여 드립니다.
 - [Cafe24 Sync Kit](https://ko.solunistudio.com/demos/cafe24-sync): 쇼핑몰 주문 CSV에서 겹친 주문번호, 빈 상태값, 읽지 못한 금액을 찾아 드립니다.
