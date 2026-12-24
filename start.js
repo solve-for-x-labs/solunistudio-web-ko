@@ -25,7 +25,9 @@ f.addEventListener('submit',function(e){
   if(!f.elements.consent.checked){return fail(D.need_consent,f.elements.consent)}
   put(); msg.textContent=''; go.disabled=true; go.textContent=D.sending;
   var extra=[]; if(where()) extra.push(D.k[1]+': '+where()); if(v('when')) extra.push(D.k[2]+': '+v('when'));
-  fetch(D.api,{method:'POST',credentials:'omit',headers:{'Accept':'application/json','Content-Type':'application/json','Idempotency-Key':rid},
+  /* no answer in 20 seconds: stop waiting and say so. The same id is sent again, so a second press is not a second inquiry */
+  var ctl=self.AbortController?new AbortController():null, wait=ctl&&setTimeout(function(){ctl.abort()},20000);
+  fetch(D.api,{method:'POST',signal:ctl?ctl.signal:undefined,credentials:'omit',headers:{'Accept':'application/json','Content-Type':'application/json','Idempotency-Key':rid},
     body:JSON.stringify({requestId:rid,name:v('name'),email:v('mail'),problemType:'\uC544\uC9C1 \uBAA8\uB974\uACA0\uC74C',problem:v('what'),
       currentFlow:'',desiredOutcome:extra.join(' / ')||v('what'),consent:true,hpToken:f.elements.hp.value,
       startedAt:new Date(Date.now()-5000).toISOString(),formActiveMs:t0===null?undefined:Math.round(performance.now()-t0),
@@ -37,7 +39,8 @@ f.addEventListener('submit',function(e){
     document.getElementById('sflead').innerHTML=esc(D.done_p).replace('{m}','<b>'+esc(x.j.maskedEmail||v('mail'))+'</b>').replace('{id}','<b>'+esc(x.j.intakeId||'')+'</b>');
     f.hidden=true; window.scrollTo(0,0);
   })
-  .catch(function(){msg.textContent=D.fail; go.disabled=false; go.textContent=D.submit});
+  .catch(function(){var a=document.createElement('a'); a.href='mailto:'+D.to+'?subject='+encodeURIComponent(D.subject); a.textContent=D.to; msg.textContent=D.fail+' '; msg.append(a); go.disabled=false; go.textContent=D.submit})
+  .then(function(){clearTimeout(wait)});
 });
 f.addEventListener('click',function(e){
   var b=e.target.closest('[data-send]'); if(!b) return;

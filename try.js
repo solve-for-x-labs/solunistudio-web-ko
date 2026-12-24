@@ -11,6 +11,12 @@ function v(n){return (f.elements[n].value||'').trim()}
 var home=msg.previousElementSibling;
 /* 안내 말은 고칠 칸 바로 아래에 둔다. 단추 아래에만 두면 화면이 칸으로 올라가 글이 화면 밖에 남는다. */
 function fail(t,el){(el?el.closest('label'):home).after(msg); msg.textContent=t; if(el){el.focus({preventScroll:true}); el.closest('label').scrollIntoView({block:'center'})}}
+/* 서버가 받지 못했을 때는 회사 메일 주소를 글로 같이 보인다. 메일 앱이 없는 컴퓨터에서도 옮겨 적을 수 있다. 누르면 적으신 답이 담긴다. */
+function broken(){
+  fail(T.fail); var a=document.createElement('a'); a.textContent=D.mail;
+  a.href='mailto:'+D.mail+'?subject='+encodeURIComponent(T.fail_subject)+(v('answer')?'&body='+encodeURIComponent(v('answer')):'');
+  msg.append(' ',a);
+}
 f.addEventListener('submit',function(e){
   e.preventDefault();
   if(go.disabled) return;
@@ -18,7 +24,9 @@ f.addEventListener('submit',function(e){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,63}$/.test(v('mail'))) return fail(T.bad_mail,f.elements.mail);
   if(!f.elements.consent.checked) return fail(T.need_consent,f.elements.consent);
   msg.textContent=''; go.disabled=true; go.textContent=T.sending;
-  fetch(D.api,{method:'POST',credentials:'omit',headers:{'Accept':'application/json','Content-Type':'application/json','Idempotency-Key':rid},
+  /* 답이 20초 안에 없으면 기다리지 않고 알린다. 다시 눌러도 같은 번호라 두 번 접수되지 않는다. */
+  var ctl=self.AbortController?new AbortController():null, wait=ctl&&setTimeout(function(){ctl.abort()},20000);
+  fetch(D.api,{method:'POST',signal:ctl?ctl.signal:undefined,credentials:'omit',headers:{'Accept':'application/json','Content-Type':'application/json','Idempotency-Key':rid},
     body:JSON.stringify({requestId:rid,source:'service-trial',sourceApp:D.slug,email:v('mail'),problem:v('answer'),consent:true,hpToken:f.elements.hp.value,
       formActiveMs:t0===null?undefined:Math.round(performance.now()-t0),timezone:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),locale:D.locale,
       attribution:self.CameFrom?self.CameFrom.get():undefined})})
@@ -32,6 +40,7 @@ f.addEventListener('submit',function(e){
     p.textContent=(sent?T.done_sent:T.done).replace('{m}',x.j.maskedEmail||v('mail')).replace('{id}',x.j.intakeId||'');
     f.hidden=true; h.focus();
   })
-  .catch(function(e){fail(e&&e.why||T.fail); go.disabled=false; go.textContent=T.submit});
+  .catch(function(e){if(e&&e.why) fail(e.why); else broken(); go.disabled=false; go.textContent=T.submit})
+  .then(function(){clearTimeout(wait)});
 });
 })();
