@@ -1,12 +1,12 @@
 1:"$Sreact.fragment"
 2:I[31737,["/_next/static/chunks/2bxdeumgqxvjg.js","/_next/static/chunks/2gug955s9_gkj.js","/_next/static/chunks/26fykxp1f30-r.js","/_next/static/chunks/1-md5tkx544w6.js","/_next/static/chunks/3ji-fqvf5udkl.js","/_next/static/chunks/2nf9t20tr043j.js"],"InsuranceCheck"]
-3:T527c,<main id="content" tabindex="-1">
+3:T5282,<main id="content" tabindex="-1">
 <div class="top"><div><p class="kick">매달 고용보험 신고</p><h1>1월부터 직원 월급을<br>매달 신고하셔야 합니다</h1>
 <p class="lede">우리 직원이 대상인지, 언제까지 무엇을 하면 되는지 바로 보여 드립니다. 확인은 무료입니다. 신고는 사장님이 직접 하시거나 맡기신 곳에서 합니다. 저희가 대신 하지 않습니다. 솔유니 스튜디오가 만든 안내이고, 정부 기관이 아닙니다.</p>
 <p class="go"><a class="btn" href="#check">우리 직원 확인하기</a><span>1분쯤 걸립니다. 가입이 없습니다.</span></p></div>
 <figure><img class="pic" src="/try/monthly-insurance-report/picture.webp" width="800" height="640" alt="달력과 급여 명세를 점토로 만든 모양의 그림"><figcaption>AI로 만든 그림</figcaption></figure></div>
 <h2>먼저 볼 날 셋</h2><div class="days">
-<div class="first"><p>첫 월급 신고 마지막 날</p><strong>3월 2일<small>(화)</small></strong><p class="k28">공단 안내에는 2월 28일(일)로 적혀 있습니다. 그 전에 하시면 안전합니다.</p><p>1월에 준 월급을 신고합니다. <a class="s" href="#s-day2">왜 3월 2일인가요</a></p></div>
+<div class="first"><p>첫 월급 신고 마지막 날</p><strong>3월 2일<small>(화)</small></strong><p class="k28">공단 안내에는 2월 28일(일)로 적혀 있습니다. 2월 28일까지 하시면 안전합니다.</p><p>1월에 준 월급을 신고합니다. <a class="s" href="#s-day2">왜 3월 2일인가요</a></p></div>
 <div class="first"><p>하루씩, 또는 한 달 미만으로 쓰는 직원</p><strong>2월 15일<small>(월)</small></strong><p>1월에 일한 몫의 근로내용 확인신고입니다. 일한 달의 다음 달 15일까지 합니다. <a class="s" href="#s-reform">근거</a></p></div>
 <div class="first"><p>새 직원 가입 신고</p><strong>다음 달 15일</strong><p>일을 시작한 달의 다음 달 15일까지입니다. 직원에 따라 1월 15일이나 2월 15일이 먼저일 수 있습니다. <a class="s" href="#s-join">근거</a></p></div></div>
 <h2 id="check" style="margin-top:52px">우리 직원 확인하기</h2><p class="hint" style="margin:0 0 16px">직원 한 명씩 답해 주세요. 알바도 직원입니다. 이름과 주민등록번호는 묻지 않습니다. 고르신 것과 적으신 금액은 이 화면 안에서만 셈하고 어디에도 보내거나 남기지 않습니다.</p>
@@ -32,7 +32,7 @@
 </main><a id="bar" href="#a" hidden></a>8:X
 d:X
 d:C
-0:{"buildId":"m4V3WoIaAtwvump36b_wK","data":[{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"html":"$3"}],["$L4","$L5"],"$L6"]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":"$L9","isPartial":"$@a","staleTime":"$8","varyParams":null},{"rsc":"$Lb","isPartial":"$@c","staleTime":"$8","varyParams":"$d"},{"rsc":"$Le","isPartial":"$@f","staleTime":"$8","varyParams":"$d"},{"rsc":"$L10","isPartial":"$@11","staleTime":"$8","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@12","rootVaryParams":null,"needsRuntimeRequest":"$@13"}
+0:{"buildId":"hUdiKT5KqJS8EhCYuH8Qr","data":[{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"html":"$3"}],["$L4","$L5"],"$L6"]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":"$L9","isPartial":"$@a","staleTime":"$8","varyParams":null},{"rsc":"$Lb","isPartial":"$@c","staleTime":"$8","varyParams":"$d"},{"rsc":"$Le","isPartial":"$@f","staleTime":"$8","varyParams":"$d"},{"rsc":"$L10","isPartial":"$@11","staleTime":"$8","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@12","rootVaryParams":null,"needsRuntimeRequest":"$@13"}
 14:I[97367,["/_next/static/chunks/2bxdeumgqxvjg.js","/_next/static/chunks/2gug955s9_gkj.js","/_next/static/chunks/26fykxp1f30-r.js","/_next/static/chunks/1-md5tkx544w6.js","/_next/static/chunks/3ji-fqvf5udkl.js"],"OutletBoundary"]
 15:"$Sreact.suspense"
 17:I[97367,["/_next/static/chunks/2bxdeumgqxvjg.js","/_next/static/chunks/2gug955s9_gkj.js","/_next/static/chunks/26fykxp1f30-r.js","/_next/static/chunks/1-md5tkx544w6.js","/_next/static/chunks/3ji-fqvf5udkl.js"],"ViewportBoundary"]
