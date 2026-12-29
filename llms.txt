@@ -13,7 +13,7 @@
 - [/tools/settlement-reconcile](https://ko.solunistudio.com/tools/settlement-reconcile): 정산서와 주문 기록을 건별 대조해 금액 불일치·미정산·중복을 찾는 무료 도구
 - [/tools/csv-validator](https://ko.solunistudio.com/tools/csv-validator): CSV 중복 행·형식 혼합·합계 불일치·음수를 찾는 무료 도구
 - [/fee-calculator](https://ko.solunistudio.com/fee-calculator): 크몽·위시켓·프리모아 수수료와 받는 돈을 계산하는 무료 계산기
-- [/try/monthly-insurance-report](https://ko.solunistudio.com/try/monthly-insurance-report): 2027년 1월부터 매달 하는 고용보험 신고. 직원이 대상인지와 신고 마지막 날을 보는 무료 확인. 기준 금액은 정부가 예고한 것이고 확정 전
+- [/try/monthly-insurance-report](https://ko.solunistudio.com/try/monthly-insurance-report): 2027년 1월부터 매달 하는 고용보험 신고. 직원이 대상인지와 신고 마지막 날을 보는 무료 확인. 기준 금액은 월 보수 80만 원(12월 29일 국무회의 의결)
 
 ## 가격 (제작 항목 여섯, 모두 보안 점검 포함)
 - 웹 개발: 1,000,000원부터(부가세 별도) — 고객이 보는 서비스·브랜드 웹, 또는 업무용 관리 웹 하나. 포함: 화면 설계·시안 1안, 로그인·권한(관리자/사용자), 목록·등록·수정·검색, 반응형, 배포 1회 · 사용 설명 한 장
@@ -60,6 +60,7 @@
 - [작업확인서 양식, 엑셀로 바로 쓰는 한 장과 적는 법](https://ko.solunistudio.com/guides/work-confirmation-form): 작업확인서는 그날 한 일을 고객이 현장에서 보고 서명하는 한 장입니다. 작업 번호, 처음 요청, 한 일과 수량, 추가 작업, 남은 일, 확인한 분 이름과 서명이 있으면 됩니다. 엑셀 양식은 바로 아래에서 받으실 수 있습니다.
 - [청소·에어컨·설비 견적서 양식과 빠뜨리기 쉬운 칸 (엑셀)](https://ko.solunistudio.com/guides/service-quote-form): 방문해서 일하는 업체의 견적서에는 금액 말고도 들어 있는 것, 따로 받는 것, 유효 기한이 있어야 합니다. 수량과 단가를 적으면 공급가액, 부가세, 합계가 계산되는 엑셀 양식을 아래에서 받으실 수 있습니다.
 - [거래처 원장 엑셀 양식, 차변·대변·잔액 보는 법](https://ko.solunistudio.com/guides/customer-ledger-excel): 물건을 파는 쪽의 원장에서는 판 금액을 차변에, 받은 금액을 대변에 적습니다. 차변 합계에서 대변 합계를 뺀 것이 받을 돈입니다. 잔액이 계산되는 엑셀 양식과 월말에 거래처와 맞춰 보는 순서는 아래에 있습니다.
+- [2027년 1월부터 매달 하는 월 보수 신고, 언제까지 무엇을 하나요](https://ko.solunistudio.com/guides/monthly-wage-report-2027): 2027년 1월에 준 월급부터는 월급을 준 달의 다음 달 말일까지 직원별 월급을 매달 신고합니다. 홈택스에 간이지급명세서(근로소득)를 매달 빠짐없이 내면 근로복지공단에 따로 내지 않아도 됩니다. 기한과 대상, 신고하는 순서는 아래에 있습니다.
 - [작업일보 양식, 하루 한 장으로 쓰는 엑셀과 적는 법](https://ko.solunistudio.com/guides/daily-work-report): 작업일보에는 그날 한 일과 수량, 나온 사람, 쓴 장비와 자재, 못 한 일과 까닭, 다음 날 할 일이 있으면 됩니다. 이 칸을 A4 한 장에 담은 엑셀 양식을 아래에서 받으실 수 있습니다.
 - [사진대지 양식, 4장·6장·전후 2장 엑셀과 사진 넣는 법](https://ko.solunistudio.com/guides/photo-sheet-form): 사진대지는 사진마다 찍은 날, 장소, 내용을 붙여 한 쪽에 모은 종이입니다. 한 쪽에 4장, 6장, 작업 전후 2장을 넣는 세 가지 시트가 든 엑셀 양식을 아래에서 받으실 수 있습니다.
 - [거래명세서 양식, 과세와 면세를 나눠 셈하는 엑셀](https://ko.solunistudio.com/guides/transaction-statement-form): 거래명세서는 어떤 물건을 몇 개, 얼마에 넘겼는지 적어 받은 분과 함께 확인하는 종이입니다. 과세와 면세를 줄마다 고르면 부가세를 나눠 셈하는 엑셀 양식을 아래에서 받으실 수 있습니다.
