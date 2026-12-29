@@ -77,12 +77,12 @@
 ## 기술 자산 카탈로그
 - [수수료·견적 계산기](https://ko.solunistudio.com/fee-calculator): 크몽, 위시켓, 프리모아에서 수수료를 빼고 받는 돈을 계산합니다. 받고 싶은 돈으로 적을 금액을 거꾸로 셀 수도 있습니다.
 - [정산 대사](https://ko.solunistudio.com/demos/settlement-reconcile): 플랫폼 정산서와 내 주문 기록을 건별로 견줘 금액이 다른 건, 한쪽에만 있는 건, 두 번 나온 건을 찾아 드립니다.
-- [BI Report Kit](https://ko.solunistudio.com/demos/bi-report): 거래 CSV를 올리면 날짜별·주별 합계를 내고, 읽지 못한 줄은 따로 보여 드립니다.
-- [Cafe24 Sync Kit](https://ko.solunistudio.com/demos/cafe24-sync): 쇼핑몰 주문 CSV에서 겹친 주문번호, 빈 상태값, 읽지 못한 금액을 찾아 드립니다.
-- [CSV Validator](https://ko.solunistudio.com/demos/csv-validator): CSV를 올리면 겹친 행, 섞인 형식, 합계 차이, 음수, 빈 셀을 찾아 드립니다.
+- [BI Report Kit](https://ko.solunistudio.com/demos/bi-report): 거래 표 파일(CSV)을 올리면 날짜별·주별 합계를 내고, 읽지 못한 줄은 따로 보여 드립니다.
+- [Cafe24 Sync Kit](https://ko.solunistudio.com/demos/cafe24-sync): 쇼핑몰 주문 표 파일(CSV)에서 겹친 주문번호, 빈 상태값, 읽지 못한 금액을 찾아 드립니다.
+- [CSV Validator](https://ko.solunistudio.com/demos/csv-validator): 엑셀에서 저장한 표 파일(CSV)을 올리면 겹친 행, 섞인 형식, 합계 차이, 음수, 빈 셀을 찾아 드립니다.
 - [AI Brief Kit](https://ko.solunistudio.com/demos/ai-brief): 공고 제목과 금액으로 일의 종류와 위시켓 수수료 구간을 나눠 드립니다. AI를 쓰지 않습니다.
 - [Integration Reliability Kit](https://ko.solunistudio.com/demos/integration-reliability): 시스템 연동 실패 기록을 올리면 다시 보낼 것, 고칠 것, 확인할 것으로 나눠 드립니다.
-- [ERP Ledger Kit](https://ko.solunistudio.com/demos/erp-ledger): 전표 CSV에서 차변·대변의 전체 합이 같은지, 같은 전표번호가 두 번 있는지 봅니다.
+- [ERP Ledger Kit](https://ko.solunistudio.com/demos/erp-ledger): 전표 표 파일(CSV)에서 차변·대변의 전체 합이 같은지, 같은 전표번호가 두 번 있는지 봅니다.
 
 ## 전체 본문
 - [llms-full.txt](https://ko.solunistudio.com/llms-full.txt): 위 목록의 본문, 가격 상세, 도해 방법, 공개 사례의 검증 상태를 모두 담은 한 파일.
