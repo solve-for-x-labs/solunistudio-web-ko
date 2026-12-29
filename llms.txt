@@ -11,6 +11,7 @@
 - [/tools/settlement-reconcile](https://ko.solunistudio.com/tools/settlement-reconcile): 정산서와 주문 기록을 건별 대조해 금액 불일치·미정산·중복을 찾는 무료 도구
 - [/tools/csv-validator](https://ko.solunistudio.com/tools/csv-validator): CSV 중복 행·형식 혼합·합계 불일치·음수를 찾는 무료 도구
 - [/fee-calculator](https://ko.solunistudio.com/fee-calculator): 크몽·위시켓·프리모아 수수료와 받는 돈을 계산하는 무료 계산기
+- [/try/monthly-insurance-report](https://ko.solunistudio.com/try/monthly-insurance-report): 2027년 1월부터 매달 하는 고용보험 신고. 직원이 대상인지와 신고 마지막 날을 보는 무료 확인. 기준 금액은 정부가 예고한 것이고 확정 전
 
 ## 가격 (제작 항목 여섯, 모두 보안 점검 포함)
 - 웹 개발: 1,000,000원부터(부가세 별도) — 고객이 보는 서비스·브랜드 웹, 또는 업무용 관리 웹 하나. 포함: 화면 설계·시안 1안, 로그인·권한(관리자/사용자), 목록·등록·수정·검색, 반응형, 배포 1회 · 사용 설명 한 장
