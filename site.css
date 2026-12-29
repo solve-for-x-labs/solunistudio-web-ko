@@ -426,7 +426,7 @@ html:has(.lc-foot){scroll-padding-bottom:110px}
 .tr a.btn{color:#fff;text-decoration:none}
 .tr figure{margin:44px 0 0}.tr figure img{width:100%;height:auto;border-radius:18px}.tr figcaption{margin-top:12px;font-size:14px;color:var(--mute)}.tr figcaption a{color:var(--lav);text-decoration:underline;display:inline-block;padding:6px 0}
 .tr .sf-next ol{grid-template-columns:1fr 1fr}
-.tr .tr-price{font-size:17px}.tr-price b{font-size:34px;letter-spacing:-.02em;color:var(--ink)}
+.tr .sf-msg{color:#b42318;font-weight:600}.tr .tr-price{font-size:17px}.tr-price b{font-size:34px;letter-spacing:-.02em;color:var(--ink)}
 .tr #apply{scroll-margin-top:90px}.tr #trh:focus{outline:none}
 .tr dl{margin:0;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);display:grid;gap:10px;font-size:15px}
 .tr dl div{display:grid;grid-template-columns:120px 1fr;gap:12px}.tr dt{color:var(--mute)}.tr dd{margin:0;color:var(--soft)}
