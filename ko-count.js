@@ -15,6 +15,9 @@ root.SoluniCount={from:from};
 if(typeof document==='undefined') return;
 var nav=root.navigator;
 if(/[?&]own\b/.test(root.location.search)||nav.globalPrivacyControl||nav.doNotTrack==='1') return;
+/* 사람이 연 것만 센다(12-30). 서버에서도 거르게 해 두었지만, 서버 앞을 지나며 이름표가 바뀌는지 로봇이 그대로 세어졌다. 여기서 보고 아무것도 보내지 않는다.
+   저절로 도는 브라우저, 검색 로봇, 다른 쪽 안에 끼워 넣은 화면(일하는 팀의 3D). 본 이름표는 보내지도 적지도 않는다. */
+if(nav.webdriver||/bot|crawl|spider|slurp|yeti|headless|lighthouse|preview/i.test(nav.userAgent||'')||(root.top&&root.top!==root.self)) return;
 var came=from(document.referrer,root.location), last='';
 function send(act){
   root.fetch('https://ops.solve-for-x.net/api/intake/service-trial/visit',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
