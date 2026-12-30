@@ -366,13 +366,13 @@ function parseDate(raw) {
  * 금액 파싱: 셀 앞의 첫 숫자 토큰을 추출 (천 단위 콤마 포함).
  * "3,700,000/월×3개월" → 3700000. 숫자가 없으면 null.
  */
+const commaOk = (s) => !/,(?!\d{3}(?!\d))|^\D*0,/.test(s.trim());
 function parseAmount(raw) {
-    const m = raw.trim().match(/^(-?)(\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/);
-    if (!m)
+    const m = raw.trim().match(/^([-−]?)\s*[₩￦]?\s*(\d(?:[\d,]*\d)?(?:\.\d+)?)([^]*)$/);
+    if (!m || !commaOk(m[2]) || /^[.,]\d|^\s*[천백십]?\s*[만억]/.test(m[3]))
         return null;
-    // m[0] = 전체 매칭(소수점 포함) — m[1]+m[2]만 쓰면 "1,000.50"의 ".50"이 캡처 그룹 밖이라 1000으로 잘림
-    const n = Number(m[0].replace(/,/g, ""));
-    return Number.isFinite(n) ? n : null;
+    const n = Number(m[2].replace(/,/g, ""));
+    return Number.isFinite(n) ? (m[1] && n ? -n : n) : null;
 }
 function daysBetween(a, b) {
     const da = new Date(`${a}T00:00:00Z`).getTime();

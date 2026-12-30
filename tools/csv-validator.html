@@ -260,11 +260,12 @@ function parseCsv(rawText, encoding = "utf-8") {
 exports.csvValidatorAdapter = void 0;
 const BOM = "\uFEFF";
 const MONEY_HINTS = ["금액", "price", "amount", "가격", "원", "total", "합계", "cost", "fee", "단가"];
+const commaOk = (s) => !/,(?!\d{3}(?!\d))|^\D*0,/.test(s.trim());
 function isNumeric(value) {
     const cleaned = value.replace(/[\s,원%]/g, "");
     if (cleaned === "" || cleaned === "-" || cleaned === "—")
         return false;
-    return /^-?\d+(\.\d+)?$/.test(cleaned);
+    return commaOk(value) && /^-?\d+(\.\d+)?$/.test(cleaned);
 }
 
 const labelOf = (value) => value.toLowerCase().replace(/[\s_:]/g, "").replace(/[(\[].*$/, "");
