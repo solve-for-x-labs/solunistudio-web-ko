@@ -21,7 +21,7 @@
 </url>
 <url>
 <loc>https://ko.solunistudio.com/pricing/</loc>
-<lastmod>2026-12-29T20:29:32Z</lastmod>
+<lastmod>2026-12-31T15:53:45Z</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.8</priority>
 </url>
@@ -273,7 +273,7 @@
 </url>
 <url>
 <loc>https://ko.solunistudio.com/guides/</loc>
-<lastmod>2026-12-31T11:17:32Z</lastmod>
+<lastmod>2026-12-31T15:53:45Z</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.8</priority>
 </url>
@@ -369,7 +369,13 @@
 </url>
 <url>
 <loc>https://ko.solunistudio.com/guides/monthly-wage-report-2027/</loc>
-<lastmod>2026-12-31T09:56:40Z</lastmod>
+<lastmod>2026-12-31T15:53:45Z</lastmod>
+<changefreq>weekly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://ko.solunistudio.com/guides/app-development-cost/</loc>
+<lastmod>2026-12-31T15:53:45Z</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.8</priority>
 </url>
@@ -399,7 +405,7 @@
 </url>
 <url>
 <loc>https://ko.solunistudio.com/guides/software-quote-form/</loc>
-<lastmod>2026-12-31T11:17:32Z</lastmod>
+<lastmod>2026-12-31T15:53:45Z</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.8</priority>
 </url>
