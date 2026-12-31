@@ -1,6 +1,6 @@
 1:"$Sreact.fragment"
-2:I[31737,["/_next/static/chunks/3gw1mew_l4uhm.js","/_next/static/chunks/2gug955s9_gkj.js","/_next/static/chunks/26fykxp1f30-r.js","/_next/static/chunks/40u4svu_9onli.js","/_next/static/chunks/3ji-fqvf5udkl.js","/_next/static/chunks/2nf9t20tr043j.js"],"InsuranceCheck"]
-3:T5282,<main id="content" tabindex="-1">
+2:I[31737,["/_next/static/chunks/3gw1mew_l4uhm.js","/_next/static/chunks/2gug955s9_gkj.js","/_next/static/chunks/26fykxp1f30-r.js","/_next/static/chunks/40u4svu_9onli.js","/_next/static/chunks/3ji-fqvf5udkl.js","/_next/static/chunks/15u_wyl3bootu.js"],"InsuranceCheck"]
+3:T52a1,<main id="content" tabindex="-1">
 <div class="top"><div><p class="kick">매달 고용보험 신고</p><h1>1월부터 직원 월급을<br>매달 신고하셔야 합니다</h1>
 <p class="lede">우리 직원이 대상인지, 언제까지 무엇을 하면 되는지 바로 보여 드립니다. 확인은 무료입니다. 신고는 사장님이 직접 하시거나 맡기신 곳에서 합니다. 저희가 대신 하지 않습니다. 솔유니 스튜디오가 만든 안내이고, 정부 기관이 아닙니다.</p>
 <p class="go"><a class="btn" href="#check">우리 직원 확인하기</a><span>1분쯤 걸립니다. 가입이 없습니다.</span></p></div>
@@ -20,6 +20,7 @@
 </form><div class="a" id="a"></div><p class="sr" id="say" role="status"></p></div>
 <section id="shop" hidden><h2>확인한 직원</h2><table><tbody id="list"></tbody></table><p class="hint">이 화면을 닫으면 지워집니다.</p></section>
 <section><h2>신고할 날</h2><p class="hint" style="margin:0 0 12px">월급을 준 달의 다음 달 말일까지입니다. 쉬는 날이면 다음 날로 넘어갑니다. 휴대폰 달력에 적어 두셔도 됩니다. <a class="s" href="#s-reform" aria-label="근거 7번">근거 7</a> <a class="s" href="#s-day2" aria-label="근거 14번">근거 14</a></p><ol class="due"><li>1월에 준 월급<b>3월 2일(화)</b></li><li>2월에 준 월급<b>3월 31일(수)</b></li><li>3월에 준 월급<b>4월 30일(금)</b></li><li>4월에 준 월급<b>5월 31일(월)</b></li><li>5월에 준 월급<b>6월 30일(수)</b></li><li>6월에 준 월급<b>8월 2일(월)</b></li><li>7월에 준 월급<b>8월 31일(화)</b></li><li>8월에 준 월급<b>9월 30일(목)</b></li><li>9월에 준 월급<b>11월 1일(월)</b></li><li>10월에 준 월급<b>11월 30일(화)</b></li><li>11월에 준 월급<b>12월 31일(금)</b></li><li>12월에 준 월급<b>2028년 1월 31일(월)</b></li></ol><p class="hint">날짜는 저희가 2027년 달력으로 셌습니다.</p></section>
+<section id="alarm"></section>
 <section><h2>무료로 신고하는 길</h2><ul class="way">
 <li><b>홈택스에 매달 내면 공단에 따로 내지 않아도 됩니다</b>내는 것은 간이지급명세서(근로소득)입니다. 직원에게 준 월급을 국세청에 알리는 서류입니다. 공단에 신고하셔도 국세청에는 따로 내야 하는 서류라, 홈택스에 매달 내면 한 번으로 끝납니다. 빠지거나 틀린 것이 있어 공단이 월급을 확인하지 못하면 공단에 따로 신고해야 합니다. 일한 날이나 시간으로 급여를 셈하고 석 달 이상 계속 일하지 않는 직원은 보통 다른 서류(일용근로소득 지급명세서)에 적습니다. <a class="s" href="#s-pay" aria-label="근거 13번">근거 13</a> <a href="https://hometax.go.kr" target="_blank" rel="noopener">홈택스 열기</a></li>
 <li><b>근로복지공단에 바로 신고합니다</b>토탈서비스에서 월 보수 신고를 고릅니다. <a href="https://total.comwel.or.kr" target="_blank" rel="noopener">토탈서비스 열기</a></li>
@@ -32,7 +33,7 @@
 </main><a id="bar" href="#a" hidden></a>8:X
 d:X
 d:C
-0:{"buildId":"no738bG3qnj5YFsOAFrlN","data":[{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"html":"$3"}],["$L4","$L5"],"$L6"]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":"$L9","isPartial":"$@a","staleTime":"$8","varyParams":null},{"rsc":"$Lb","isPartial":"$@c","staleTime":"$8","varyParams":"$d"},{"rsc":"$Le","isPartial":"$@f","staleTime":"$8","varyParams":"$d"},{"rsc":"$L10","isPartial":"$@11","staleTime":"$8","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@12","rootVaryParams":null,"needsRuntimeRequest":"$@13"}
+0:{"buildId":"cn29fnR2e5jRE4pj_fqny","data":[{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"html":"$3"}],["$L4","$L5"],"$L6"]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":"$L9","isPartial":"$@a","staleTime":"$8","varyParams":null},{"rsc":"$Lb","isPartial":"$@c","staleTime":"$8","varyParams":"$d"},{"rsc":"$Le","isPartial":"$@f","staleTime":"$8","varyParams":"$d"},{"rsc":"$L10","isPartial":"$@11","staleTime":"$8","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@12","rootVaryParams":null,"needsRuntimeRequest":"$@13"}
 14:I[97367,["/_next/static/chunks/3gw1mew_l4uhm.js","/_next/static/chunks/2gug955s9_gkj.js","/_next/static/chunks/26fykxp1f30-r.js","/_next/static/chunks/40u4svu_9onli.js","/_next/static/chunks/3ji-fqvf5udkl.js"],"OutletBoundary"]
 15:"$Sreact.suspense"
 17:I[97367,["/_next/static/chunks/3gw1mew_l4uhm.js","/_next/static/chunks/2gug955s9_gkj.js","/_next/static/chunks/26fykxp1f30-r.js","/_next/static/chunks/40u4svu_9onli.js","/_next/static/chunks/3ji-fqvf5udkl.js"],"ViewportBoundary"]
@@ -46,11 +47,11 @@ d:C
 20:I[8697,["/_next/static/chunks/3gw1mew_l4uhm.js","/_next/static/chunks/2gug955s9_gkj.js","/_next/static/chunks/26fykxp1f30-r.js","/_next/static/chunks/40u4svu_9onli.js","/_next/static/chunks/3ji-fqvf5udkl.js"],"XrHeader"]
 21:I[8697,["/_next/static/chunks/3gw1mew_l4uhm.js","/_next/static/chunks/2gug955s9_gkj.js","/_next/static/chunks/26fykxp1f30-r.js","/_next/static/chunks/40u4svu_9onli.js","/_next/static/chunks/3ji-fqvf5udkl.js"],"XrFooter"]
 22:I[22016,["/_next/static/chunks/3gw1mew_l4uhm.js","/_next/static/chunks/2gug955s9_gkj.js","/_next/static/chunks/26fykxp1f30-r.js","/_next/static/chunks/40u4svu_9onli.js","/_next/static/chunks/3ji-fqvf5udkl.js"],""]
-:HL["/_next/static/chunks/3ly-uuab6_y4j.css","style"]
+:HL["/_next/static/chunks/21z_slrtb_7gg.css","style"]
 :HL["/_next/static/chunks/2oczp12pl2mu-.css","style"]
 :HL["/_next/static/chunks/17vfl6-unq_fr.css","style"]
-4:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ly-uuab6_y4j.css","precedence":"next"}]
-5:["$","script","script-0",{"src":"/_next/static/chunks/2nf9t20tr043j.js","async":true}]
+4:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/21z_slrtb_7gg.css","precedence":"next"}]
+5:["$","script","script-0",{"src":"/_next/static/chunks/15u_wyl3bootu.js","async":true}]
 6:["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]
 9:["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L18",null,{"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"매달 고용보험 신고: 우리 직원도 대상인지 확인하기 | 솔유니 스튜디오"}],["$","meta","1",{"name":"description","content":"2027년 1월부터 직원 월급을 매달 신고합니다. 알바와 직원이 고용보험 대상인지 몇 가지만 고르면 바로 보고, 첫 신고 마지막 날과 무료로 신고하는 길을 확인하세요. 가입이 없습니다."}],["$","link","2",{"rel":"canonical","href":"https://ko.solunistudio.com/try/monthly-insurance-report/"}],["$","meta","3",{"property":"og:title","content":"매달 고용보험 신고: 우리 직원도 대상인지 확인하기"}],["$","meta","4",{"property":"og:description","content":"2027년 1월부터 직원 월급을 매달 신고합니다. 알바와 직원이 고용보험 대상인지 몇 가지만 고르면 바로 보고, 첫 신고 마지막 날과 무료로 신고하는 길을 확인하세요. 가입이 없습니다."}],["$","meta","5",{"property":"og:url","content":"https://ko.solunistudio.com/try/monthly-insurance-report/"}],["$","meta","6",{"property":"og:image","content":"https://ko.solunistudio.com/try/monthly-insurance-report/picture.webp"}],["$","meta","7",{"property":"og:image:width","content":"800"}],["$","meta","8",{"property":"og:image:height","content":"640"}],["$","meta","9",{"property":"og:image:alt","content":"달력과 급여 명세를 점토로 만든 모양의 그림"}],["$","meta","10",{"property":"og:type","content":"website"}],["$","meta","11",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","12",{"name":"twitter:title","content":"매달 고용보험 신고: 우리 직원도 대상인지 확인하기"}],["$","meta","13",{"name":"twitter:description","content":"2027년 1월부터 직원 월급을 매달 신고합니다. 알바와 직원이 고용보험 대상인지 몇 가지만 고르면 바로 보고, 첫 신고 마지막 날과 무료로 신고하는 길을 확인하세요. 가입이 없습니다."}],["$","meta","14",{"name":"twitter:image","content":"https://ko.solunistudio.com/try/monthly-insurance-report/picture.webp"}],["$","link","15",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L19","16",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
 b:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","template":["$","$L1b",null,{}]}]]}]
