@@ -2165,7 +2165,7 @@ iOS는 아이폰, Android는 안드로이드폰입니다. 반응형은 휴대폰
 | --- | --- | --- |
 | 거절된 이유를 보는 곳 | 앱스토어 커넥트(App Store Connect)의 앱 심사 페이지. ‘해결’을 누르면 메시지가 보입니다. | 메일과 플레이 콘솔(Play Console)의 정책 상태 화면 |
 | 심사한 쪽과 말하는 길 | 같은 페이지에서 회신합니다. 다시 낼 때까지 주고받을 수 있고, 화면 사진도 붙일 수 있습니다. 계정 소유자, 관리, 앱 관리 역할만 됩니다. | 물어볼 것은 플레이 콘솔의 도움말 페이지에서 지원을 요청합니다. 애플 같은 회신 칸은 이 안내에서 찾지 못했습니다. |
-| 앱 파일 말고 다른 것만 문제일 때 | 설명이나 화면 사진 같은 등록 글을 고친 뒤, 올려 둔 앱 파일(빌드)을 그대로 다시 낼 수 있습니다. | 로그인 세부정보를 고쳤다면 저장한 뒤 게시 개요 화면에서 ‘전송하여 검토받기’를 누릅니다. 설명이나 사진만 고쳤을 때의 순서는 이 안내에서 찾지 못했습니다. |
+| 앱 파일 말고 다른 것만 문제일 때 | 설명이나 화면 사진 같은 등록 글을 고친 뒤, 올려 둔 앱 파일(빌드)을 그대로 다시 낼 수 있습니다. | 로그인 세부정보든 설명이나 사진이든 고친 것을 저장한 뒤, 게시 개요 화면에서 ‘전송하여 검토받기’를 누릅니다. 업데이트가 거절된 뒤에 고친 것은 저절로 보내지지 않습니다. |
 | 앱이 문제일 때 | 앱을 고쳐 새 파일로 다시 냅니다. | 고친 앱 파일을 올립니다. 정책을 어긴 앱 파일은 정식 출시뿐 아니라 내부, 비공개, 공개 테스트에 올린 것까지 모두 ‘비활성화’합니다. 남아 있으면 다시 낼 수 없습니다. |
 | 결정이 틀렸다고 볼 때 | 먼저 메시지에 회신해 설명합니다. 그래도 풀리지 않으면 앱 심사 위원회에 이의를 신청합니다. | 받은 메일의 안내에 따라 이의를 신청합니다. 한국어로 내도 답을 받을 수 있습니다. |
 | 이의 신청 횟수 | 거절된 앱마다 한 번. 이유가 여러 가지면 한 번에 모두 적습니다. | 삭제나 정지 같은 결정 하나에 한 번 |
@@ -2289,6 +2289,7 @@ Please let us know if you need anything else.
 - Google, 정책 위반 후 앱 다시 제출과 이의 제기: https://support.google.com/googleplay/android-developer/answer/2477981?hl=ko
 - Google, 시정 조치의 종류(거부, 삭제, 정지): https://support.google.com/googleplay/android-developer/answer/9899234?hl=ko
 - Google, 앱 콘텐츠와 로그인 세부정보 고쳐 다시 내기: https://support.google.com/googleplay/android-developer/answer/9859455?hl=ko
+- Google, 앱 변경사항을 검토받고 게시하는 시기: https://support.google.com/googleplay/android-developer/answer/9859654?hl=ko
 - Google, 검토에 쓸 로그인 세부정보 요구사항: https://support.google.com/googleplay/android-developer/answer/15748846?hl=ko
 - Google, 데이터 보안 양식: https://support.google.com/googleplay/android-developer/answer/10787469?hl=ko
 
